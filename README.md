@@ -108,3 +108,13 @@ DATE run, [media/date/logcat-app.txt](media/date/logcat-app.txt):
 12-26 18:08:47.982 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e0a596cb-d04c-4001-8ccb-84e4c3f4e970|10192,0,1,0]
 12-26 18:11:35.560 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e0a596cb-d04c-4001-8ccb-84e4c3f4e970|10192,0,1,0]
 ```
+
+Alarm before and after the three early deliveries ([alarm-before.txt](media/date/alarm-before.txt),
+[alarm-after-early.txt](media/date/alarm-after-early.txt)): a new `Alarm` record for the same time.
+
+```text
+before: RTC_WAKEUP #8: Alarm{4f46bcc type 0 origWhen 1798288877974 ... com.dileepapeiris.earlyalarm}  origWhen=2026-12-26 18:11:17.974
+after:  RTC_WAKEUP #8: Alarm{fabb489 type 0 origWhen 1798288877974 ... com.dileepapeiris.earlyalarm}  origWhen=2026-12-26 18:11:17.974
+```
+
+The DAILY run logs are in [media/daily](media/daily).
