@@ -49,3 +49,16 @@ Play Store emulator images can't run `adb root`, and the receiver isn't exported
 - **Scheduled (n)**: `getAllScheduledNotificationsAsync()`.
 - **Received (n)**: each `addNotificationReceivedListener` call, with the notification's own `date`. Every line is
   also printed to logcat with the `[early-alarm]` prefix.
+
+## Results
+
+| Run | Scheduled for | Early deliveries | Alerts before the due time | Alarm after the early deliveries | Alerts at the due time |
+|---|---|---|---|---|---|
+| DATE | 18:11:17 | 18:08:27, 18:08:37, 18:08:47 | **3** | still armed for 18:11:17.974 | 1 (18:11:35) |
+| DAILY | 18:16:00 | 18:13:47, 18:13:58, 18:14:08 | **3** | still armed for 18:16:00.000 | 1 (18:17:23) |
+
+Expected: the early deliveries present nothing and the alarm stays armed, so exactly one alert arrives at the due time.
+Actual: 4 alerts for one notification. Each one is in `notification_alert` in the events log.
+The due-time alerts come 17 s and 83 s late because without the exact alarm permission expo-notifications uses
+`setAndAllowWhileIdle`, which is inexact. The DAILY body says "Due at 18:16:38", but a daily trigger fires at
+the start of the minute.
