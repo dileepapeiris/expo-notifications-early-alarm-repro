@@ -30,3 +30,19 @@ done
 adb shell dumpsys alarm | grep -B2 -A8 "$PKG" > $O/alarm-after-early.txt
 adb shell dumpsys notification --noredact | grep -E "NotificationRecord|pkg=$PKG" > $O/notifications-after-early.txt
 echo "$ID" > $O/id.txt
+wait $SR
+adb shell screenrecord --time-limit 120 /sdcard/part2.mp4 &
+SR=$!
+for t in $(seq 120); do [ $(grep -c "received" $O/logcat-app.txt) -ge 4 ] && break; sleep 2; done
+echo "$(date +%T) real trigger received" >> $O/steps.txt
+sleep 4
+shot 06-after-real-trigger
+adb shell input tap 288 582
+sleep 2
+shot 07-refreshed
+adb shell cmd statusbar expand-notifications; sleep 2; shot 08-shade; adb shell cmd statusbar collapse
+wait $SR
+kill $LC1 $LC2
+adb pull /sdcard/part1.mp4 $O/ >/dev/null; adb pull /sdcard/part2.mp4 $O/ >/dev/null
+grep notification_alert $O/logcat-events-all.txt > $O/logcat-notification-alert.txt
+echo done
