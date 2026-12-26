@@ -20,11 +20,14 @@ function time(date: Date) {
 
 export default function App() {
   const [log, setLog] = useState<string[]>([]);
+  const [scheduled, setScheduled] = useState<Notifications.NotificationRequest[]>([]);
 
   const add = (line: string) => {
     console.log(`[early-alarm] ${line}`);
     setLog((lines) => [`${time(new Date())}  ${line}`, ...lines]);
   };
+
+  const refresh = async () => setScheduled(await Notifications.getAllScheduledNotificationsAsync());
 
   useEffect(() => {
     Notifications.requestPermissionsAsync();
@@ -35,7 +38,9 @@ export default function App() {
     const received = Notifications.addNotificationReceivedListener((notification) => {
       const { identifier } = notification.request;
       add(`received ${identifier.slice(0, 8)} (trigger ${time(new Date(notification.date))})`);
+      refresh();
     });
+    refresh();
     return () => received.remove();
   }, []);
 
@@ -55,6 +60,7 @@ export default function App() {
       trigger,
     });
     add(`scheduled ${type} ${id} for ${time(at)}`);
+    refresh();
   };
 
   return (
