@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "tpl",
-    "slug": "tpl",
+    "name": "Early alarm repro",
+    "slug": "expo-notifications-early-alarm-repro",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
