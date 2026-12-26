@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -53,6 +53,11 @@ export default function App() {
       <StatusBar style="dark" />
       <Text style={styles.title}>Early alarm repro</Text>
       <Text style={styles.subtitle}>expo/expo#56035 · trigger {LEAD_MINUTES} min ahead</Text>
+      <View style={styles.row}>
+        <Pressable style={styles.button} onPress={schedule}>
+          <Text style={styles.buttonText}>Schedule DATE</Text>
+        </Pressable>
+      </View>
       <Text style={styles.heading}>Received</Text>
       <ScrollView style={styles.log}>
         {log.map((line, index) => (
@@ -69,6 +74,9 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff', paddingTop: 64, paddingHorizontal: 20 },
   title: { fontSize: 26, fontWeight: '700' },
   subtitle: { color: '#666', marginTop: 4, marginBottom: 16 },
+  row: { flexDirection: 'row', gap: 12, marginBottom: 12 },
+  button: { flex: 1, backgroundColor: '#1f4fd1', paddingVertical: 14, borderRadius: 10, alignItems: 'center' },
+  buttonText: { color: '#fff', fontWeight: '600' },
   heading: { fontSize: 16, fontWeight: '700', marginTop: 12, marginBottom: 6 },
   mono: { fontFamily: 'monospace', fontSize: 12, color: '#222', marginBottom: 4 },
   log: { flex: 1 },
