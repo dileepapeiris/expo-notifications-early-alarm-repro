@@ -39,13 +39,22 @@ export default function App() {
     return () => received.remove();
   }, []);
 
-  const schedule = async () => {
+  const schedule = async (type: 'date' | 'daily') => {
     const at = new Date(Date.now() + LEAD_MINUTES * 60_000);
+    const trigger: Notifications.NotificationTriggerInput =
+      type === 'date'
+        ? { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: 'default' }
+        : {
+            type: Notifications.SchedulableTriggerInputTypes.DAILY,
+            hour: at.getHours(),
+            minute: at.getMinutes(),
+            channelId: 'default',
+          };
     const id = await Notifications.scheduleNotificationAsync({
-      content: { title: 'One-off reminder', body: `Due at ${time(at)}` },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: 'default' },
+      content: { title: `${type === 'date' ? 'One-off' : 'Daily'} reminder`, body: `Due at ${time(at)}` },
+      trigger,
     });
-    add(`scheduled date ${id} for ${time(at)}`);
+    add(`scheduled ${type} ${id} for ${time(at)}`);
   };
 
   return (
@@ -54,7 +63,7 @@ export default function App() {
       <Text style={styles.title}>Early alarm repro</Text>
       <Text style={styles.subtitle}>expo/expo#56035 · trigger {LEAD_MINUTES} min ahead</Text>
       <View style={styles.row}>
-        <Pressable style={styles.button} onPress={schedule}>
+        <Pressable style={styles.button} onPress={() => schedule('date')}>
           <Text style={styles.buttonText}>Schedule DATE</Text>
         </Pressable>
       </View>
