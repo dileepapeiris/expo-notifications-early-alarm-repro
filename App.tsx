@@ -76,6 +76,12 @@ export default function App() {
           <Text style={styles.buttonText}>Schedule DAILY</Text>
         </Pressable>
       </View>
+      <Text style={styles.heading}>Scheduled ({scheduled.length})</Text>
+      {scheduled.map((request) => (
+        <Text key={request.identifier} style={styles.mono}>
+          {request.identifier} · {request.content.body}
+        </Text>
+      ))}
       <Text style={styles.heading}>Received</Text>
       <ScrollView style={styles.log}>
         {log.map((line, index) => (
