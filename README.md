@@ -62,3 +62,15 @@ Actual: 4 alerts for one notification. Each one is in `notification_alert` in th
 The due-time alerts come 17 s and 83 s late because without the exact alarm permission expo-notifications uses
 `setAndAllowWhileIdle`, which is inexact. The DAILY body says "Due at 18:16:38", but a daily trigger fires at
 the start of the minute.
+
+## Media
+
+### DATE
+
+![DATE: scheduled, after 3 early deliveries, after the due time](media/date/side-by-side.png)
+
+| Steps (GIF) | Notification shade after the due time |
+|---|---|
+| <img src="media/date/steps.gif" width="300"> | <img src="media/date/08-shade.png" width="300"> |
+
+Screen recording: [media/date/recording.mp4](media/date/recording.mp4). Screenshots: [media/date](media/date).
