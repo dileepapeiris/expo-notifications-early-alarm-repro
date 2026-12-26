@@ -1,0 +1,13 @@
+18:08:18 screenshot 01-app-open
+18:08:21 scheduled date id=e0a596cb-d04c-4001-8ccb-84e4c3f4e970
+18:08:21 screenshot 02-scheduled
+18:08:27 early broadcast 1
+18:08:31 screenshot 03-after-early-1
+18:08:37 early broadcast 2
+18:08:41 screenshot 04-after-early-2
+18:08:47 early broadcast 3
+18:08:52 screenshot 05-after-early-3
+18:11:36 real trigger received
+18:11:40 screenshot 06-after-real-trigger
+18:11:42 screenshot 07-refreshed
+18:11:44 screenshot 08-shade

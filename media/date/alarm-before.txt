@@ -1,0 +1,3 @@
+    RTC_WAKEUP #8: Alarm{4f46bcc type 0 origWhen 1798288877974 whenElapsed 834505 com.dileepapeiris.earlyalarm}
+      type=RTC_WAKEUP origWhen=2026-12-26 18:11:17.974 window=+2m14s976ms repeatInterval=0 count=0 flags=0x20
+    ELAPSED_WAKEUP #9: Alarm{99a2f1b type 2 origWhen 1029349 whenElapsed 1029349 com.google.android.gms}

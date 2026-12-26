@@ -1,0 +1,16 @@
+      whenElapsed=+1m28s387ms maxWhenElapsed=+2m43s387ms
+      operation=PendingIntent{f6604fd: PendingIntentRecord{ca365f2 com.google.android.gms/com.google.android.gms.location_base broadcastIntent}}
+    RTC_WAKEUP #8: Alarm{fabb489 type 0 origWhen 1798288877974 whenElapsed 834505 com.dileepapeiris.earlyalarm}
+      tag=*walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+      type=RTC_WAKEUP origWhen=2026-12-26 18:11:17.974 window=+1m52s650ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+2m26s24ms app_standby=-4s176ms device_idle=-- battery_saver=-4s176ms tare=-4s176ms
+      whenElapsed=+2m26s24ms maxWhenElapsed=+4m18s674ms
+      operation=PendingIntent{813cc8e: PendingIntentRecord{40d052a com.dileepapeiris.earlyalarm broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #9: Alarm{99a2f1b type 2 origWhen 1029349 whenElapsed 1029349 com.google.android.gms}
+      tag=*walarm*:com.google.android.gms.gcm.HEARTBEAT_ALARM
+      type=ELAPSED_WAKEUP origWhen=+5m40s868ms window=0 exactAllowReason=allow-listed repeatInterval=0 count=0 flags=0x21
+      policyWhenElapsed: requester=+5m40s868ms app_standby=-2m21s467ms device_idle=-- battery_saver=-3m39s132ms tare=-3m39s132ms
+      whenElapsed=+5m40s868ms maxWhenElapsed=+5m40s868ms
+      operation=PendingIntent{ae278b8: PendingIntentRecord{9b34dc1 com.google.android.gms/com.google.android.gms.gcm broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
