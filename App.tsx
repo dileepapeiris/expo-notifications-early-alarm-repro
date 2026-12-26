@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -19,6 +19,13 @@ function time(date: Date) {
 }
 
 export default function App() {
+  const [log, setLog] = useState<string[]>([]);
+
+  const add = (line: string) => {
+    console.log(`[early-alarm] ${line}`);
+    setLog((lines) => [`${time(new Date())}  ${line}`, ...lines]);
+  };
+
   useEffect(() => {
     Notifications.requestPermissionsAsync();
     Notifications.setNotificationChannelAsync('default', {
@@ -32,6 +39,14 @@ export default function App() {
       <StatusBar style="dark" />
       <Text style={styles.title}>Early alarm repro</Text>
       <Text style={styles.subtitle}>expo/expo#56035 · trigger {LEAD_MINUTES} min ahead</Text>
+      <Text style={styles.heading}>Received</Text>
+      <ScrollView style={styles.log}>
+        {log.map((line, index) => (
+          <Text key={index} style={styles.mono}>
+            {line}
+          </Text>
+        ))}
+      </ScrollView>
     </View>
   );
 }
@@ -40,4 +55,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff', paddingTop: 64, paddingHorizontal: 20 },
   title: { fontSize: 26, fontWeight: '700' },
   subtitle: { color: '#666', marginTop: 4, marginBottom: 16 },
+  heading: { fontSize: 16, fontWeight: '700', marginTop: 12, marginBottom: 6 },
+  mono: { fontFamily: 'monospace', fontSize: 12, color: '#222', marginBottom: 4 },
+  log: { flex: 1 },
 });
