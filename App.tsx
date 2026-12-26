@@ -39,6 +39,15 @@ export default function App() {
     return () => received.remove();
   }, []);
 
+  const schedule = async () => {
+    const at = new Date(Date.now() + LEAD_MINUTES * 60_000);
+    const id = await Notifications.scheduleNotificationAsync({
+      content: { title: 'One-off reminder', body: `Due at ${time(at)}` },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: 'default' },
+    });
+    add(`scheduled date ${id} for ${time(at)}`);
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
