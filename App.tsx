@@ -63,6 +63,13 @@ export default function App() {
     refresh();
   };
 
+  const cancelAll = async () => {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+    await Notifications.dismissAllNotificationsAsync();
+    add('cancelled all');
+    refresh();
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
