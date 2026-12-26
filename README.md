@@ -42,3 +42,10 @@ Then either:
   then wait for the due time.
 
 Play Store emulator images can't run `adb root`, and the receiver isn't exported, so use a `google_apis` image.
+
+## What the screen shows
+
+- **Schedule DATE / Schedule DAILY**: schedules a notification 3 minutes from now on the `default` channel.
+- **Scheduled (n)**: `getAllScheduledNotificationsAsync()`.
+- **Received (n)**: each `addNotificationReceivedListener` call, with the notification's own `date`. Every line is
+  also printed to logcat with the `[early-alarm]` prefix.
