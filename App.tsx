@@ -32,6 +32,11 @@ export default function App() {
       name: 'Default',
       importance: Notifications.AndroidImportance.HIGH,
     });
+    const received = Notifications.addNotificationReceivedListener((notification) => {
+      const { identifier } = notification.request;
+      add(`received ${identifier.slice(0, 8)} (trigger ${time(new Date(notification.date))})`);
+    });
+    return () => received.remove();
   }, []);
 
   return (
