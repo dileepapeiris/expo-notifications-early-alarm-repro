@@ -97,7 +97,7 @@ export default function App() {
           {request.identifier} · {request.content.body}
         </Text>
       ))}
-      <Text style={styles.heading}>Received</Text>
+      <Text style={styles.heading}>Received ({log.filter((line) => line.includes('received')).length})</Text>
       <ScrollView style={styles.log}>
         {log.map((line, index) => (
           <Text key={index} style={styles.mono}>
