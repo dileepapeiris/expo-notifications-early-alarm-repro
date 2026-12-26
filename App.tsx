@@ -87,6 +87,9 @@ export default function App() {
         <Pressable style={[styles.button, styles.secondary]} onPress={refresh}>
           <Text style={styles.secondaryText}>Refresh</Text>
         </Pressable>
+        <Pressable style={[styles.button, styles.secondary]} onPress={cancelAll}>
+          <Text style={styles.secondaryText}>Cancel all</Text>
+        </Pressable>
       </View>
       <Text style={styles.heading}>Scheduled ({scheduled.length})</Text>
       {scheduled.map((request) => (
