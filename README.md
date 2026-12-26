@@ -118,3 +118,18 @@ after:  RTC_WAKEUP #8: Alarm{fabb489 type 0 origWhen 1798288877974 ... com.dilee
 ```
 
 The DAILY run logs are in [media/daily](media/daily).
+
+## Likely cause
+
+[`ExpoSchedulingDelegate.triggerNotification`](https://github.com/expo/expo/blob/ae118081480b974fbb9c0e8fab950496b00e95a4/packages/expo-notifications/android/src/main/java/expo/modules/notifications/service/delegates/ExpoSchedulingDelegate.kt#L77-L81) presents the
+notification and reschedules it without checking whether the trigger time has come:
+
+```kotlin
+val notificationRequest: NotificationRequest = store.getNotificationRequest(identifier)!!
+NotificationsService.receive(context, Notification(notificationRequest))
+NotificationsService.schedule(context, notificationRequest)
+```
+
+While the trigger time is still ahead, [`DateTrigger.nextTriggerDate()`](https://github.com/expo/expo/blob/ae118081480b974fbb9c0e8fab950496b00e95a4/packages/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/triggers/NotificationTriggers.kt#L103-L112)
+returns the same date and [`DailyTrigger.nextTriggerDate()`](https://github.com/expo/expo/blob/ae118081480b974fbb9c0e8fab950496b00e95a4/packages/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/triggers/NotificationTriggers.kt#L66-L77)
+returns today's time, so `schedule` arms the same alarm again and it fires once more at the due time.
