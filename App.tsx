@@ -3,6 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 
 const LEAD_MINUTES = 3;
 
+function time(date: Date) {
+  return date.toTimeString().slice(0, 8);
+}
+
 export default function App() {
   return (
     <View style={styles.container}>
