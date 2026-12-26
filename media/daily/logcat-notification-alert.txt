@@ -1,0 +1,4 @@
+12-26 18:13:48.136 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e65e46d3-274c-4601-b170-981acc1a8ef3|10192,0,1,0]
+12-26 18:13:58.363 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e65e46d3-274c-4601-b170-981acc1a8ef3|10192,0,1,0]
+12-26 18:14:08.586 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e65e46d3-274c-4601-b170-981acc1a8ef3|10192,0,1,0]
+12-26 18:17:23.937 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e65e46d3-274c-4601-b170-981acc1a8ef3|10192,0,1,0]

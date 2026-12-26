@@ -1,0 +1,6 @@
+--------- beginning of main
+12-26 18:13:38.657 I/ReactNativeJS( 7729): [early-alarm] scheduled daily e65e46d3-274c-4601-b170-981acc1a8ef3 for 18:16:38
+12-26 18:13:47.927 I/ReactNativeJS( 7729): [early-alarm] received e65e46d3 (trigger 18:13:47)
+12-26 18:13:58.152 I/ReactNativeJS( 7729): [early-alarm] received e65e46d3 (trigger 18:13:58)
+12-26 18:14:08.378 I/ReactNativeJS( 7729): [early-alarm] received e65e46d3 (trigger 18:14:08)
+12-26 18:17:23.726 I/ReactNativeJS( 7729): [early-alarm] received e65e46d3 (trigger 18:17:23)
