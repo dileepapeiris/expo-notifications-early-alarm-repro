@@ -20,3 +20,25 @@ time. Three early deliveries gave three alerts, then a fourth alert came at the 
 | Time zone | Asia/Colombo |
 
 Full details: [media/environment.txt](media/environment.txt).
+
+## Run it
+
+```sh
+npm install
+npx expo prebuild -p android
+cd android && ./gradlew :app:assembleRelease && cd ..
+adb root
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+adb shell pm grant com.dileepapeiris.earlyalarm android.permission.POST_NOTIFICATIONS
+adb shell am start -n com.dileepapeiris.earlyalarm/.MainActivity
+```
+
+Then either:
+
+- run everything: `scripts/reproduce.sh out/date date` (or `daily`). It schedules a notification 3 minutes ahead,
+  delivers its trigger early 3 times, waits for the real trigger, and saves screenshots, logcat, alarm dumps and a
+  screen recording. The taps assume a 1080×2400 screen.
+- or by hand: tap **Schedule DATE**, copy the id from the screen, run `scripts/early-trigger.sh <id>` a few times,
+  then wait for the due time.
+
+Play Store emulator images can't run `adb root`, and the receiver isn't exported, so use a `google_apis` image.
