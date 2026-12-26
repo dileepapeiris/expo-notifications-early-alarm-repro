@@ -21,6 +21,10 @@ function time(date: Date) {
 export default function App() {
   useEffect(() => {
     Notifications.requestPermissionsAsync();
+    Notifications.setNotificationChannelAsync('default', {
+      name: 'Default',
+      importance: Notifications.AndroidImportance.HIGH,
+    });
   }, []);
 
   return (
