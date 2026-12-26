@@ -1,0 +1,22 @@
+#!/bin/zsh
+# Schedules a notification 3 minutes ahead, fires its trigger 3 times early, then waits for the real trigger.
+# Taps assume a 1080x2400 screen with the app open. Needs `adb root`.
+# usage: scripts/reproduce.sh <out dir> <date|daily>
+O=$1; KIND=$2; PKG=com.dileepapeiris.earlyalarm
+mkdir -p $O
+shot() { adb exec-out screencap -p > $O/$1.png; echo "$(date +%T) screenshot $1" >> $O/steps.txt; }
+adb logcat -c; adb logcat -b events -c
+adb logcat -v time 'ReactNativeJS:I' 'expo-notifications:*' '*:S' > $O/logcat-app.txt &
+LC1=$!
+adb logcat -b events -v time > $O/logcat-events-all.txt &
+LC2=$!
+adb shell screenrecord --time-limit 170 /sdcard/part1.mp4 &
+SR=$!
+sleep 2
+shot 01-app-open
+if [ $KIND = date ]; then adb shell input tap 288 426; else adb shell input tap 791 426; fi
+sleep 3
+ID=$(grep -o 'scheduled [a-z]* [0-9a-f-]\{36\}' $O/logcat-app.txt | tail -1 | awk '{print $3}')
+echo "$(date +%T) scheduled $KIND id=$ID" >> $O/steps.txt
+adb shell dumpsys alarm | grep -A3 "$PKG" | grep -E 'RTC_WAKEUP|origWhen|when' | head -4 > $O/alarm-before.txt
+shot 02-scheduled
