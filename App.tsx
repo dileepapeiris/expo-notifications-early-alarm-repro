@@ -76,6 +76,11 @@ export default function App() {
           <Text style={styles.buttonText}>Schedule DAILY</Text>
         </Pressable>
       </View>
+      <View style={styles.row}>
+        <Pressable style={[styles.button, styles.secondary]} onPress={refresh}>
+          <Text style={styles.secondaryText}>Refresh</Text>
+        </Pressable>
+      </View>
       <Text style={styles.heading}>Scheduled ({scheduled.length})</Text>
       {scheduled.map((request) => (
         <Text key={request.identifier} style={styles.mono}>
@@ -101,6 +106,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 12, marginBottom: 12 },
   button: { flex: 1, backgroundColor: '#1f4fd1', paddingVertical: 14, borderRadius: 10, alignItems: 'center' },
   buttonText: { color: '#fff', fontWeight: '600' },
+  secondary: { backgroundColor: '#eef1f8' },
+  secondaryText: { color: '#1f4fd1', fontWeight: '600' },
   heading: { fontSize: 16, fontWeight: '700', marginTop: 12, marginBottom: 6 },
   mono: { fontFamily: 'monospace', fontSize: 12, color: '#222', marginBottom: 4 },
   log: { flex: 1 },
