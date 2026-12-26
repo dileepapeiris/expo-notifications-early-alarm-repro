@@ -1,5 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 Notifications.setNotificationHandler({
@@ -18,6 +19,10 @@ function time(date: Date) {
 }
 
 export default function App() {
+  useEffect(() => {
+    Notifications.requestPermissionsAsync();
+  }, []);
+
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
