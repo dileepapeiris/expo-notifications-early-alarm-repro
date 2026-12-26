@@ -6,7 +6,7 @@ On Android, when the trigger intent of a scheduled `DATE` or `DAILY` notificatio
 (an alarm waking early), expo-notifications presents the notification right away and arms the alarm again for the same
 time. Three early deliveries gave three alerts, then a fourth alert came at the real trigger time.
 
-**Result: reproduced on 12/26/26, 2 of 2 runs (DATE and DAILY).**
+**Result: reproduced on 12/26/26 in 3 of 3 runs (DATE, DAILY, and a DATE rerun of `scripts/reproduce.sh` as committed).**
 
 ## Versions
 
