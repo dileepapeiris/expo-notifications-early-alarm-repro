@@ -1,0 +1,7 @@
+--------- beginning of main
+12-26 18:08:18.007 I/ReactNativeJS( 6583): [early-alarm] scheduled date e0a596cb-d04c-4001-8ccb-84e4c3f4e970 for 18:11:17
+12-26 18:08:27.261 I/ReactNativeJS( 6583): [early-alarm] received e0a596cb (trigger 18:08:27)
+12-26 18:08:37.490 I/ReactNativeJS( 6583): [early-alarm] received e0a596cb (trigger 18:08:37)
+12-26 18:08:47.770 I/ReactNativeJS( 6583): [early-alarm] received e0a596cb (trigger 18:08:47)
+12-26 18:11:35.345 I/ReactNativeJS( 6583): [early-alarm] received e0a596cb (trigger 18:11:35)
+12-26 18:11:35.347 D/expo-notifications( 6583): Notification request "e0a596cb-d04c-4001-8ccb-84e4c3f4e970" will not trigger in the future, removing.
