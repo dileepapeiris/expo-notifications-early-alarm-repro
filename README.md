@@ -74,3 +74,16 @@ the start of the minute.
 | <img src="media/date/steps.gif" width="300"> | <img src="media/date/08-shade.png" width="300"> |
 
 Screen recording: [media/date/recording.mp4](media/date/recording.mp4). Screenshots: [media/date](media/date).
+
+### DAILY
+
+![DAILY: scheduled, after 3 early deliveries, after the due time](media/daily/side-by-side.png)
+
+| Steps (GIF) | Notification shade after the due time |
+|---|---|
+| <img src="media/daily/steps.gif" width="300"> | <img src="media/daily/08-shade.png" width="300"> |
+
+Screen recording: [media/daily/recording.mp4](media/daily/recording.mp4). Screenshots: [media/daily](media/daily).
+
+The emulator's `screenrecord` writes variable frame rate video, so the playback clock drifts; the status bar clock is the
+real time.
