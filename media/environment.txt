@@ -1,0 +1,9 @@
+Emulator: Root_API_34 (system-images;android-34;google_apis;arm64-v8a), adb root
+Android: 14 (API 34), build sdk_gphone64_arm64-userdebug 14 UE1A.230829.050 12077443 dev-keys
+Time zone: Asia/Colombo
+expo: 58.1.5
+expo-notifications: 58.1.12
+react-native: 0.88.2
+Build: release APK (./gradlew :app:assembleRelease)
+Host: macOS 27.2, emulator Android emulator version 37.2.12.0 (build_id 16428233) (CL:N/A)
+Exact alarm permission: not requested (expo-notifications falls back to setAndAllowWhileIdle)
