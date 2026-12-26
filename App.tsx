@@ -66,6 +66,9 @@ export default function App() {
         <Pressable style={styles.button} onPress={() => schedule('date')}>
           <Text style={styles.buttonText}>Schedule DATE</Text>
         </Pressable>
+        <Pressable style={styles.button} onPress={() => schedule('daily')}>
+          <Text style={styles.buttonText}>Schedule DAILY</Text>
+        </Pressable>
       </View>
       <Text style={styles.heading}>Received</Text>
       <ScrollView style={styles.log}>
