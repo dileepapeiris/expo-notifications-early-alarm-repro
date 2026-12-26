@@ -87,3 +87,24 @@ Screen recording: [media/daily/recording.mp4](media/daily/recording.mp4). Screen
 
 The emulator's `screenrecord` writes variable frame rate video, so the playback clock drifts; the status bar clock is the
 real time.
+
+## Logs
+
+DATE run, [media/date/logcat-app.txt](media/date/logcat-app.txt):
+
+```text
+12-26 18:08:18.007 I/ReactNativeJS( 6583): [early-alarm] scheduled date e0a596cb-d04c-4001-8ccb-84e4c3f4e970 for 18:11:17
+12-26 18:08:27.261 I/ReactNativeJS( 6583): [early-alarm] received e0a596cb (trigger 18:08:27)
+12-26 18:08:37.490 I/ReactNativeJS( 6583): [early-alarm] received e0a596cb (trigger 18:08:37)
+12-26 18:08:47.770 I/ReactNativeJS( 6583): [early-alarm] received e0a596cb (trigger 18:08:47)
+12-26 18:11:35.345 I/ReactNativeJS( 6583): [early-alarm] received e0a596cb (trigger 18:11:35)
+```
+
+[media/date/logcat-notification-alert.txt](media/date/logcat-notification-alert.txt) (`adb logcat -b events`):
+
+```text
+12-26 18:08:27.470 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e0a596cb-d04c-4001-8ccb-84e4c3f4e970|10192,0,1,0]
+12-26 18:08:37.700 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e0a596cb-d04c-4001-8ccb-84e4c3f4e970|10192,0,1,0]
+12-26 18:08:47.982 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e0a596cb-d04c-4001-8ccb-84e4c3f4e970|10192,0,1,0]
+12-26 18:11:35.560 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|e0a596cb-d04c-4001-8ccb-84e4c3f4e970|10192,0,1,0]
+```
