@@ -1,0 +1,13 @@
+09:26:31 screenshot 01-app-open
+09:26:34 scheduled daily id=75761520-b008-4c69-9d79-1c2893d7ed0c
+09:26:35 screenshot 02-scheduled
+09:26:41 early broadcast 1
+09:26:46 screenshot 03-after-early-1
+09:26:52 early broadcast 2
+09:26:56 screenshot 04-after-early-2
+09:27:02 early broadcast 3
+09:27:07 screenshot 05-after-early-3
+09:30:30 real trigger received
+09:30:35 screenshot 06-after-real-trigger
+09:30:37 screenshot 07-refreshed
+09:30:39 screenshot 08-shade

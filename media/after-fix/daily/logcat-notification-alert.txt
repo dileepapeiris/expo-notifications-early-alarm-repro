@@ -1,0 +1,1 @@
+12-27 09:30:28.697 I/notification_alert(  557): [0|com.dileepapeiris.earlyalarm|0|75761520-b008-4c69-9d79-1c2893d7ed0c|10192,0,1,0]
