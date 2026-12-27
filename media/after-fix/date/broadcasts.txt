@@ -1,0 +1,6 @@
+Broadcasting: Intent { act=expo.modules.notifications.NOTIFICATION_EVENT dat=expo-notifications://notifications/... flg=0x400000 cmp=com.dileepapeiris.earlyalarm/expo.modules.notifications.service.NotificationsService (has extras) }
+Broadcast completed: result=0
+Broadcasting: Intent { act=expo.modules.notifications.NOTIFICATION_EVENT dat=expo-notifications://notifications/... flg=0x400000 cmp=com.dileepapeiris.earlyalarm/expo.modules.notifications.service.NotificationsService (has extras) }
+Broadcast completed: result=0
+Broadcasting: Intent { act=expo.modules.notifications.NOTIFICATION_EVENT dat=expo-notifications://notifications/... flg=0x400000 cmp=com.dileepapeiris.earlyalarm/expo.modules.notifications.service.NotificationsService (has extras) }
+Broadcast completed: result=0

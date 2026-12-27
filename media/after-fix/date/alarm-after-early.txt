@@ -1,0 +1,16 @@
+      whenElapsed=+54s919ms maxWhenElapsed=+54s919ms
+      listener=com.android.server.alarm.AlarmManagerService$3@7be4778
+    RTC_WAKEUP #2: Alarm{4f08fb type 0 origWhen 1798343608799 whenElapsed 27595270 com.dileepapeiris.earlyalarm}
+      tag=*walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+      type=RTC_WAKEUP origWhen=2026-12-27 09:23:28.799 window=+1m51s570ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+2m23s719ms app_standby=-5s42ms device_idle=-- battery_saver=-5s42ms tare=-5s42ms
+      whenElapsed=+2m23s719ms maxWhenElapsed=+4m15s289ms
+      operation=PendingIntent{3857d18: PendingIntentRecord{84eb0d0 com.dileepapeiris.earlyalarm broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED #3: Alarm{9db4024 type 3 origWhen 27715592 whenElapsed 27715592 android}
+      tag=*alarm*:*job.delay*
+      type=ELAPSED origWhen=+4m24s41ms window=+7m57s231ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+4m24s41ms app_standby=-6m12s268ms device_idle=-- battery_saver=-- tare=-6m12s268ms
+      whenElapsed=+4m24s41ms maxWhenElapsed=+12m21s272ms
+      listener=android.app.AlarmManager$ListenerWrapper@77e8d90
+    RTC_WAKEUP #4: Alarm{5066c6e type 0 origWhen 1798344000000 whenElapsed 27986470 com.android.settings}
