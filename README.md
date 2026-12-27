@@ -133,3 +133,16 @@ NotificationsService.schedule(context, notificationRequest)
 While the trigger time is still ahead, [`DateTrigger.nextTriggerDate()`](https://github.com/expo/expo/blob/ae118081480b974fbb9c0e8fab950496b00e95a4/packages/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/triggers/NotificationTriggers.kt#L103-L112)
 returns the same date and [`DailyTrigger.nextTriggerDate()`](https://github.com/expo/expo/blob/ae118081480b974fbb9c0e8fab950496b00e95a4/packages/expo-notifications/android/src/main/java/expo/modules/notifications/notifications/triggers/NotificationTriggers.kt#L66-L77)
 returns today's time, so `schedule` arms the same alarm again and it fires once more at the due time.
+
+## After the fix
+
+Fix: [expo/expo#56068](https://github.com/expo/expo/pull/56068). The trigger intent carries the date its alarm was armed
+for, and an intent that arrives before that date re-arms the alarm instead of presenting the notification.
+
+Same app, with `expo-notifications` 58.1.12 compiled from source with the change (`buildFromSource`). The early
+broadcasts pass the armed date from `dumpsys alarm` (`--el triggerDate`), as the alarm's `PendingIntent` now does.
+
+| Run | Alerts from 3 early deliveries | Alarm after them | Alerts at the due time |
+|---|---|---|---|
+| DATE | **0** | still armed for 09:23:28.799 | 1 (09:25:20) |
+| DAILY | **0** | still armed for 09:29:00.000 | 1 (09:30:28) |
