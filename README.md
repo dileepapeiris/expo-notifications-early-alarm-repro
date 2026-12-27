@@ -38,6 +38,7 @@ Then either:
 - run everything: `scripts/reproduce.sh out/date date` (or `daily`). It schedules a notification 3 minutes ahead,
   delivers its trigger early 3 times, waits for the real trigger, and saves screenshots, logcat, alarm dumps and a
   screen recording. The taps assume a 1080×2400 screen.
+  The broadcasts also pass the armed due time (`--el triggerDate`); versions without the fix ignore it.
 - or by hand: tap **Schedule DATE**, copy the id from the screen, run `scripts/early-trigger.sh <id>` a few times,
   then wait for the due time.
 
