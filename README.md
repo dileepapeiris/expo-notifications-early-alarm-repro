@@ -146,3 +146,10 @@ broadcasts pass the armed date from `dumpsys alarm` (`--el triggerDate`), as the
 |---|---|---|---|
 | DATE | **0** | still armed for 09:23:28.799 | 1 (09:25:20) |
 | DAILY | **0** | still armed for 09:29:00.000 | 1 (09:30:28) |
+
+![After the fix, DATE](media/after-fix/date/side-by-side.png)
+
+![After the fix, DAILY](media/after-fix/daily/side-by-side.png)
+
+Recordings: [DATE](media/after-fix/date/recording.mp4), [DAILY](media/after-fix/daily/recording.mp4). Logs and
+screenshots: [media/after-fix](media/after-fix).
