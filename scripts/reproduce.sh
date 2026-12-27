@@ -34,7 +34,8 @@ echo "$ID" > $O/id.txt
 wait $SR
 adb shell screenrecord --time-limit 120 /sdcard/part2.mp4 &
 SR=$!
-for t in $(seq 120); do [ $(grep -c "received" $O/logcat-app.txt) -ge 4 ] && break; sleep 2; done
+EARLY=$(grep -c "received" $O/logcat-app.txt)
+for t in $(seq 150); do [ $(grep -c "received" $O/logcat-app.txt) -gt $EARLY ] && break; sleep 2; done
 echo "$(date +%T) real trigger received" >> $O/steps.txt
 sleep 4
 shot 06-after-real-trigger
