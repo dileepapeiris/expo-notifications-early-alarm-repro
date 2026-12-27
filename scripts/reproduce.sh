@@ -19,11 +19,12 @@ sleep 3
 ID=$(grep -o 'scheduled [a-z]* [0-9a-f-]\{36\}' $O/logcat-app.txt | tail -1 | awk '{print $3}')
 echo "$(date +%T) scheduled $KIND id=$ID" >> $O/steps.txt
 adb shell dumpsys alarm | grep -A3 "$PKG" | grep -E 'RTC_WAKEUP|origWhen|when' | head -4 > $O/alarm-before.txt
+DUE=$(grep -o 'origWhen [0-9]*' $O/alarm-before.txt | head -1 | awk '{print $2}')
 shot 02-scheduled
 for i in 1 2 3; do
   sleep 6
   echo "$(date +%T) early broadcast $i" >> $O/steps.txt
-  ${0:h}/early-trigger.sh $ID >> $O/broadcasts.txt 2>&1
+  ${0:h}/early-trigger.sh $ID $DUE >> $O/broadcasts.txt 2>&1
   sleep 4
   shot 0$((i+2))-after-early-$i
 done
