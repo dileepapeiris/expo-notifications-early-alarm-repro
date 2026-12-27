@@ -32,7 +32,7 @@ adb shell dumpsys alarm | grep -B2 -A8 "$PKG" > $O/alarm-after-early.txt
 adb shell dumpsys notification --noredact | grep -E "NotificationRecord|pkg=$PKG" > $O/notifications-after-early.txt
 echo "$ID" > $O/id.txt
 wait $SR
-adb shell screenrecord --time-limit 120 /sdcard/part2.mp4 &
+adb shell screenrecord --time-limit 180 /sdcard/part2.mp4 &
 SR=$!
 EARLY=$(grep -c "received" $O/logcat-app.txt)
 for t in $(seq 150); do [ $(grep -c "received" $O/logcat-app.txt) -gt $EARLY ] && break; sleep 2; done
